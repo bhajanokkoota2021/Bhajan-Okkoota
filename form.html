@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form | Bhajan Mandaligala Okkootada Sanstha (Regd.), Mumbai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Palette matched to www.bmokkoota.org */
+      --maroon-deep: #5b0000;
+      --maroon: #6d0000;
+      --maroon-mid: #7d0b0b;
+      --maroon-soft: #5b1a1a;
+      --maroon-text: #4f1f1f;
+
+      --brand-50: #fff7ed;
+      --brand-100: #ffedd5;
+      --brand-200: #fed7aa;
+      --brand-400: #fb923c;
+      --brand-500: #f97316;
+      --brand-600: #ea580c;
+      --brand-700: #c2410c;
+      --brand-800: #9a3412;
+      --brand-900: #7c2d12;
+
+      --gold-200: #fef08a;
+      --gold-500: #eab308;
+      --gold-600: #ca8a04;
+      --gold-700: #a16207;
+
+      --cream-1: #fffaf2;
+      --cream-2: #fff7ec;
+      --cream-3: #f9ecd8;
+
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --white: #ffffff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--cream-1) 0%, var(--cream-2) 42%, var(--cream-3) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5efe6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--brand-600);
+      border-radius: 4px;
+    }
+
+    /* Glass Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--brand-100);
+      box-shadow: 0 1px 6px rgba(91, 0, 0, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .nav-logo-mini {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-500);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--cream-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-logo-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brand-800);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-subtitle {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--brand-600);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--brand-600);
+      padding: 0.5rem 1rem;
+      border-radius: 0.65rem;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link-btn:hover {
+      background: var(--brand-700);
+      transform: translateY(-1px);
+    }
+
+    /* Subtle Decorative Background Wrapper */
+    .hero-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding: 2rem 1rem 1.5rem;
+    }
+
+    .hero-wrapper::before,
+    .hero-wrapper::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(234, 88, 12, 0.09) 0%, rgba(234, 88, 12, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-wrapper::before {
+      top: -60px;
+      left: -60px;
+    }
+    .hero-wrapper::after {
+      bottom: -80px;
+      right: -60px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Ornament Divider */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .ornament-line {
+      height: 2px;
+      width: min(140px, 28vw);
+      background: linear-gradient(90deg, transparent, var(--gold-600), transparent);
+    }
+
+    .ornament-symbol {
+      color: var(--gold-700);
+      font-size: 1.75rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Main Org Header */
+    .org-heading {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--maroon);
+      font-size: clamp(1.45rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      margin: 0;
+      text-shadow: 0 2px 6px rgba(109, 0, 0, 0.12);
+    }
+
+    .org-meta {
+      text-align: center;
+      margin-top: 0.45rem;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .org-regd {
+      margin: 0;
+      font-size: clamp(0.95rem, 2vw, 1.35rem);
+      letter-spacing: 0.3em;
+      color: var(--maroon-soft);
+      font-weight: 600;
+    }
+
+    .org-city {
+      margin: 0.2rem 0 0;
+      font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+      letter-spacing: 0.42em;
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    /* Signature 3-image Hero Row */
+    .hero-emblems {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      justify-items: center;
+      gap: 1.5rem;
+      max-width: 720px;
+      margin: 1.75rem auto 1.5rem;
+    }
+
+    .side-frame {
+      background: var(--white);
+      border: 2px solid var(--gold-500);
+      border-radius: 26px;
+      padding: 0.65rem;
+      width: 148px;
+      height: 192px;
+      box-shadow: 0 12px 28px rgba(109, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .side-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .center-emblem-wrap {
+      text-align: center;
+    }
+
+    .center-emblem {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      border: 6px solid var(--gold-500);
+      background: var(--white);
+      overflow: hidden;
+      margin: 0 auto;
+      box-shadow: 0 14px 34px rgba(109, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .center-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fallback-symbol {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--maroon);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .fallback-symbol svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 0.35rem;
+      color: var(--gold-600);
+    }
+
+    .hero-tagline {
+      margin: 0.7rem 0 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.95rem;
+      color: var(--maroon-text);
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    /* Deep Maroon Ribbon Banner */
+    .ribbon {
+      background: linear-gradient(90deg, var(--maroon-deep) 0%, var(--maroon-mid) 50%, var(--maroon-deep) 100%);
+      border-radius: 999px;
+      padding: 1.05rem 1.75rem;
+      box-shadow: 0 12px 26px rgba(91, 0, 0, 0.25);
+      border: 1px solid rgba(254, 240, 138, 0.28);
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .ribbon h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      text-transform: uppercase;
+      color: var(--gold-200);
+      font-size: clamp(0.9rem, 2.1vw, 1.38rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.45;
+    }
+
+    /* Main Content Area */
+    main {
+      flex: 1;
+      padding: 0.75rem 1rem 3.5rem;
+    }
+
+    /* Form Card (matches Donate & Event card theme on bmokkoota.org) */
+    .form-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      border: 1px solid var(--brand-200);
+      box-shadow: 0 18px 42px rgba(124, 45, 18, 0.12);
+      overflow: hidden;
+      margin: 0 auto;
+      max-width: 1020px;
+      animation: fadeUp 0.5s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-800) 60%, var(--maroon) 100%);
+      padding: 1.6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(254, 240, 138, 0.18), transparent 55%);
+      pointer-events: none;
+    }
+
+    .card-header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--gold-200);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-header h3 {
+      margin: 0;
+      color: var(--white);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-header p {
+      margin: 0.35rem 0 0;
+      color: var(--brand-100);
+      font-size: 0.92rem;
+    }
+
+    .card-body {
+      padding: 2rem;
+    }
+
+    /* Setup / Error Notice Banner */
+    .alert {
+      display: none;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 0.85rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 1.5rem;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .alert-warning {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .alert svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--maroon-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .required-star {
+      color: var(--brand-600);
+      font-weight: 800;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #fffdf9;
+      border: 1.5px solid #e2d5c4;
+      border-radius: 0.7rem;
+      padding: 0.72rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239a3412' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.8rem center;
+      background-size: 16px;
+      padding-right: 2.35rem;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      background: var(--white);
+      border-color: var(--brand-600);
+      box-shadow: 0 0 0 3.5px rgba(234, 88, 12, 0.14);
+    }
+
+    .is-invalid {
+      border-color: var(--danger) !important;
+      background: #fff7f7 !important;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12) !important;
+    }
+
+    /* Section Divider */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--brand-100);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title h4 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .member-count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.65rem;
+      background: var(--brand-50);
+      border: 1px solid var(--brand-200);
+      color: var(--brand-800);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-add-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 0.65rem;
+      border: 1.5px solid var(--brand-600);
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add-row:hover {
+      background: var(--brand-600);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.22);
+    }
+
+    /* Member Details Table */
+    .table-wrap {
+      border: 1.5px solid var(--brand-200);
+      border-radius: 0.95rem;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    table.members-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .members-table thead {
+      background: linear-gradient(90deg, var(--cream-3), var(--brand-50));
+    }
+
+    .members-table th {
+      text-align: left;
+      padding: 0.85rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--maroon);
+      border-bottom: 1.5px solid var(--brand-200);
+    }
+
+    .members-table th.col-sr,
+    .members-table td.col-sr {
+      width: 72px;
+      text-align: center;
+    }
+
+    .members-table th.col-action,
+    .members-table td.col-action {
+      width: 56px;
+      text-align: center;
+    }
+
+    .members-table th.col-post {
+      width: 245px;
+    }
+
+    .members-table th.col-contact {
+      width: 195px;
+    }
+
+    .members-table tbody tr {
+      border-bottom: 1px solid #f3e8da;
+      transition: background 0.15s ease;
+    }
+
+    .members-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .members-table tbody tr:hover {
+      background: #fffaf3;
+    }
+
+    .members-table td {
+      padding: 0.72rem 0.75rem;
+      vertical-align: middle;
+    }
+
+    .sr-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--brand-100);
+      color: var(--maroon);
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: 1px solid var(--brand-200);
+    }
+
+    .mobile-label {
+      display: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--maroon-soft);
+      margin-bottom: 0.3rem;
+    }
+
+    .btn-remove-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 0.55rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #9ca3af;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-remove-row:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-remove-row:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .helper-row {
+      margin-top: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .helper-row strong {
+      color: var(--brand-800);
+    }
+
+    /* Submit Footer inside Card */
+    .submit-area {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1.5px solid var(--brand-100);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-width: 240px;
+      padding: 0.95rem 2.25rem;
+      border: none;
+      border-radius: 0.85rem;
+      background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-700) 55%, var(--maroon) 100%);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(194, 65, 12, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(194, 65, 12, 0.38);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: none;
+      width: 19px;
+      height: 19px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .btn-submit.loading .spinner {
+      display: inline-block;
+    }
+
+    .btn-submit.loading .btn-icon {
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .submit-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Success / Form Submitted View */
+    .success-view {
+      display: none;
+      padding: 3rem 2rem;
+      text-align: center;
+      animation: fadeUp 0.45s ease-out;
+    }
+
+    .success-view.show {
+      display: block;
+    }
+
+    .success-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      border: 3px solid var(--success-border);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.35rem;
+      box-shadow: 0 10px 26px rgba(21, 128, 61, 0.16);
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .success-view h3 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--maroon);
+    }
+
+    .success-view .success-sub {
+      margin: 0.55rem auto 1.75rem;
+      max-width: 480px;
+      color: #4b5563;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .summary-box {
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      background: var(--cream-1);
+      border: 1.5px solid var(--brand-200);
+      border-radius: 1rem;
+      padding: 1.15rem 1.35rem;
+      text-align: left;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed #e7d4be;
+      font-size: 0.92rem;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-value {
+      color: var(--maroon-soft);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-website {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      padding: 0.95rem 2.25rem;
+      border-radius: 0.85rem;
+      background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-800) 60%, var(--maroon) 100%);
+      color: var(--white);
+      font-size: 1.02rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(194, 65, 12, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-website:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(194, 65, 12, 0.36);
+    }
+
+    .btn-another {
+      background: transparent;
+      border: 1.5px solid var(--brand-200);
+      color: var(--brand-800);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.55rem 1.2rem;
+      border-radius: 0.65rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-another:hover {
+      background: var(--brand-50);
+      border-color: var(--brand-400);
+    }
+
+    /* Footer (matched to www.bmokkoota.org) */
+    footer {
+      background: #030712;
+      color: #9ca3af;
+      border-top: 1px solid #1f2937;
+      padding: 2rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-brand h4 {
+      margin: 0 0 0.25rem;
+      color: var(--white);
+      font-size: 1rem;
+    }
+
+    .footer-brand p {
+      margin: 0;
+      color: #9ca3af;
+      font-size: 0.8rem;
+    }
+
+    .footer-contact {
+      text-align: right;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .footer-contact a {
+      color: var(--brand-400);
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 1.25rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid #1f2937;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .hero-emblems {
+        gap: 0.85rem;
+      }
+      .side-frame {
+        width: 96px;
+        height: 128px;
+        border-radius: 18px;
+        padding: 0.4rem;
+      }
+      .center-emblem {
+        width: 124px;
+        height: 124px;
+        border-width: 4px;
+      }
+      .card-body {
+        padding: 1.35rem 1.1rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-contact {
+        text-align: center;
+      }
+    }
+
+    /* Mobile Card Layout for Member Table */
+    @media (max-width: 680px) {
+      .table-wrap {
+        border: none;
+        background: transparent;
+      }
+      .members-table thead {
+        display: none;
+      }
+      .members-table,
+      .members-table tbody,
+      .members-table tr,
+      .members-table td {
+        display: block;
+        width: 100%;
+      }
+      .members-table tbody tr {
+        background: var(--cream-1);
+        border: 1.5px solid var(--brand-200);
+        border-radius: 0.9rem;
+        padding: 0.9rem;
+        margin-bottom: 0.85rem;
+        position: relative;
+      }
+      .members-table tbody tr:last-child {
+        margin-bottom: 0;
+      }
+      .members-table td {
+        padding: 0.4rem 0;
+      }
+      .members-table td.col-sr {
+        width: auto;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-bottom: 0.55rem;
+        margin-bottom: 0.35rem;
+        border-bottom: 1px dashed #e7d4be;
+      }
+      .members-table td.col-sr::before {
+        content: "Member Sr. No.";
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--maroon);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .members-table td.col-action {
+        width: auto;
+        position: absolute;
+        top: 0.65rem;
+        right: 0.65rem;
+        padding: 0;
+      }
+      .mobile-label {
+        display: block;
+      }
+      .nav-subtitle {
+        display: none;
+      }
+      .ribbon {
+        border-radius: 1.25rem;
+        padding: 0.9rem 1rem;
+      }
+      .btn-submit,
+      .btn-website {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="https://www.bmokkoota.org" class="nav-brand">
+        <div class="nav-logo-mini">
+          <img
+            src="https://github.com/bhajanokkoota2021/Bhajan-Okkoota/blob/main/WhatsApp%20Image%202026-05-23%20at%206.51.39%20PM.jpeg?raw=true"
+            alt="BMOS Logo"
+            onerror="this.style.display='none'; this.parentElement.textContent='ॐ';"
+          />
+        </div>
+        <div>
+          <div class="nav-title">Bhajan Mandaligala Okkootada Sanstha</div>
+          <div class="nav-subtitle">(Regd.), Mumbai</div>
+        </div>
+      </a>
+      <a href="https://www.bmokkoota.org" class="nav-link-btn">
+        <span>Visit Website</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Branding Header (Matched to Image 2 / www.bmokkoota.org) -->
+  <header class="hero-wrapper">
+    <div class="container">
+      <div class="ornament" aria-hidden="true">
+        <div class="ornament-line"></div>
+        <span class="ornament-symbol">❈</span>
+        <div class="ornament-line"></div>
+      </div>
+
+      <h1 class="org-heading">Bhajan Mandaligala Okkootada Sanstha</h1>
+      <div class="org-meta">
+        <p class="org-regd">( REGD. )</p>
+        <p class="org-city">MUMBAI</p>
+      </div>
+
+      <div class="hero-emblems">
+        <div class="side-frame">
+          <img
+            src="https://github.com/bhajanokkoota2021/Bhajan-Okkoota/blob/main/WhatsApp%20Image%202026-05-27%20at%205.27.07%20PM.jpeg?raw=true"
+            alt="Devotional Emblem"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="fallback-symbol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Bhakti</span>
+          </div>
+        </div>
+
+        <div class="center-emblem-wrap">
+          <div class="center-emblem">
+            <img
+              src="https://github.com/bhajanokkoota2021/Bhajan-Okkoota/blob/main/WhatsApp%20Image%202026-05-23%20at%206.51.39%20PM.jpeg?raw=true"
+              alt="Bhajan Mandaligala Okkootada Sanstha Crest"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="fallback-symbol">
+              <span style="font-size: 2.5rem; line-height: 1; color: #ca8a04;">ॐ</span>
+              <span>BMOS Mumbai</span>
+            </div>
+          </div>
+          <p class="hero-tagline">Spreading Devotion Through Music</p>
+        </div>
+
+        <div class="side-frame">
+          <img
+            src="https://github.com/bhajanokkoota2021/Bhajan-Okkoota/blob/main/WhatsApp%20Image%202026-07-03%20at%203.17.01%20PM.jpeg?raw=true"
+            alt="Traditional Music Emblem"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="fallback-symbol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L15 8.5L22 9.2L17 14L18.3 21L12 17.6L5.7 21L7 14L2 9.2L9 8.5L12 2Z"/></svg>
+            <span>Sangeetha</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ribbon">
+        <h2>
+          Shree Dharmasthala Manjunatheshwara Bhajana Parisath<br />
+          Maharashtra Gataka
+        </h2>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Form Section -->
+  <main>
+    <div class="form-card">
+      <!-- Form View -->
+      <div id="formContainer">
+        <div class="card-header">
+          <div class="card-header-badge">Official Entry Form</div>
+          <h3>FORM</h3>
+          <p>Please fill in your Valaya, Mandali details, and member list accurately</p>
+        </div>
+
+        <div class="card-body">
+          <!-- Warning if Google Script URL is not yet configured -->
+          <div id="configWarning" class="alert alert-warning" role="status">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <div>
+              <strong>Google Sheets not connected yet:</strong> Paste your deployed Google Apps Script Web App URL into
+              <code>GOOGLE_SCRIPT_URL</code> in <code>index.html</code> to start saving submissions directly to Google Sheets.
+            </div>
+          </div>
+
+          <!-- Validation / Network Error Alert -->
+          <div id="errorAlert" class="alert alert-error" role="alert">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <div id="errorText"></div>
+          </div>
+
+          <form id="mandaliForm" novalidate>
+            <div class="form-grid">
+              <!-- Valaya Dropdown -->
+              <div class="field-group">
+                <label for="valaya">Valaya <span class="required-star">*</span></label>
+                <select id="valaya" name="valaya" required>
+                  <option value="">-- Select Valaya --</option>
+                  <option value="Sion to Thane">Sion to Thane</option>
+                  <option value="Kalva to Kasara Karjat">Kalva to Kasara Karjat</option>
+                  <option value="Chembur to Navi Mumbai">Chembur to Navi Mumbai</option>
+                  <option value="Churchgate to Borivali">Churchgate to Borivali</option>
+                  <option value="Dahisar to Dhanu">Dahisar to Dhanu</option>
+                </select>
+              </div>
+
+              <!-- Mandali Name -->
+              <div class="field-group">
+                <label for="mandaliName">Mandali Name <span class="required-star">*</span></label>
+                <input
+                  type="text"
+                  id="mandaliName"
+                  name="mandaliName"
+                  placeholder="Enter your Bhajan Mandali name"
+                  required
+                />
+              </div>
+
+              <!-- Address -->
+              <div class="field-group field-full">
+                <label for="address">Address <span class="required-star">*</span></label>
+                <textarea
+                  id="address"
+                  name="address"
+                  rows="3"
+                  placeholder="Enter complete Mandali address"
+                  required
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Member Details Table -->
+            <div class="section-header">
+              <div class="section-title">
+                <h4>Member Details</h4>
+                <span class="member-count-pill" id="memberCountPill">1 Member</span>
+              </div>
+              <button type="button" class="btn-add-row" id="addRowBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>Add Member</span>
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="members-table" aria-label="Member details table">
+                <thead>
+                  <tr>
+                    <th class="col-sr">Sr. No.</th>
+                    <th>Name <span class="required-star">*</span></th>
+                    <th class="col-post">Post <span class="required-star">*</span></th>
+                    <th class="col-contact">Contact No. <span class="required-star">*</span></th>
+                    <th class="col-action" aria-label="Remove"></th>
+                  </tr>
+                </thead>
+                <tbody id="membersTbody"></tbody>
+              </table>
+            </div>
+
+            <div class="helper-row">
+              <span>Click <strong>+ Add Member</strong> to enter additional office bearers or artists.</span>
+              <span><strong>Sr. No.</strong> updates automatically</span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-area">
+              <button type="submit" class="btn-submit" id="submitBtn">
+                <span class="spinner" aria-hidden="true"></span>
+                <svg class="btn-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                <span id="submitBtnText">Submit Form</span>
+              </button>
+              <p class="submit-note">All fields marked with <span class="required-star">*</span> are mandatory.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Form Submitted Confirmation View -->
+      <div id="successView" class="success-view" role="status" aria-live="polite">
+        <div class="success-circle">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3>Form Submitted!</h3>
+        <p class="success-sub">
+          Thank you for submitting your Mandali details to Bhajan Mandaligala Okkootada Sanstha (Regd.), Mumbai.
+          Your response has been saved successfully.
+        </p>
+
+        <div class="summary-box">
+          <div class="summary-item">
+            <span class="summary-label">Reference ID</span>
+            <span class="summary-value" id="summaryRef">-</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Valaya</span>
+            <span class="summary-value" id="summaryValaya">-</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Mandali Name</span>
+            <span class="summary-value" id="summaryMandali">-</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Members Submitted</span>
+            <span class="summary-value" id="summaryMembers">-</span>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <a href="https://www.bmokkoota.org" class="btn-website">
+            <span>Go to the Website</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <button type="button" class="btn-another" id="submitAnotherBtn">Submit Another Response</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h4>Bhajan Mandaligala Okkootada Sanstha</h4>
+        <p>(Regd.), Mumbai &bull; Regd. No: Greater Mu/0000310/2024 and F 84095 (GBR)</p>
+      </div>
+      <div class="footer-contact">
+        Shop No 9, Halav Pool, Kurla (West), Mumbai 400070<br />
+        Phone: <a href="tel:9152242599">9152242599</a> &bull;
+        <a href="https://www.bmokkoota.org">www.bmokkoota.org</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; Bhajan Mandaligala Okkootada Sanstha. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // IMPORTANT: Replace the placeholder below with your deployed Google Apps
+    // Script Web App URL (ends with /exec). See google_apps_script.js for steps.
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxc2ZRicC3eJ_Ijupz7sRsJNedqj41bLUHBVRBC3U-K4VK4W-W90nVT3-Y2T5hdwFVdDw/exec';
+
+    const POST_OPTIONS = [
+      'President',
+      'Vice President',
+      'Hon. Secretary',
+      'Joint Secretary',
+      'Hon. Treasurer',
+      'Joint Treasurer',
+      'Committee Member',
+      'Bhajan Gayaka',
+      'Harmonium Vadaka',
+      'Tabla Vadaka',
+      'Chorus Vadaka'
+    ];
+
+    const form = document.getElementById('mandaliForm');
+    const tbody = document.getElementById('membersTbody');
+    const addRowBtn = document.getElementById('addRowBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const memberCountPill = document.getElementById('memberCountPill');
+    const errorAlert = document.getElementById('errorAlert');
+    const errorText = document.getElementById('errorText');
+    const configWarning = document.getElementById('configWarning');
+    const formContainer = document.getElementById('formContainer');
+    const successView = document.getElementById('successView');
+    const submitAnotherBtn = document.getElementById('submitAnotherBtn');
+
+    function isScriptConfigured() {
+      return (
+        GOOGLE_SCRIPT_URL &&
+        GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/') &&
+        !GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')
+      );
+    }
+
+    if (!isScriptConfigured()) {
+      configWarning.classList.add('show');
+    }
+
+    function showError(message) {
+      errorText.textContent = message;
+      errorAlert.classList.add('show');
+      errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearError() {
+      errorAlert.classList.remove('show');
+      errorText.textContent = '';
+    }
+
+    function createPostSelectHtml() {
+      const opts = POST_OPTIONS.map(
+        (post) => `<option value="${post}">${post}</option>`
+      ).join('');
+      return `<option value="">-- Select Post --</option>${opts}`;
+    }
+
+    function addMemberRow(defaults = {}) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="col-sr">
+          <span class="sr-badge">1</span>
+        </td>
+        <td>
+          <span class="mobile-label">Name <span class="required-star">*</span></span>
+          <input
+            type="text"
+            class="member-name"
+            placeholder="Full name"
+            value="${defaults.name || ''}"
+            required
+          />
+        </td>
+        <td>
+          <span class="mobile-label">Post <span class="required-star">*</span></span>
+          <select class="member-post" required>
+            ${createPostSelectHtml()}
+          </select>
+        </td>
+        <td>
+          <span class="mobile-label">Contact No. <span class="required-star">*</span></span>
+          <input
+            type="tel"
+            class="member-contact"
+            placeholder="10-digit mobile no."
+            inputmode="numeric"
+            maxlength="10"
+            value="${defaults.contact || ''}"
+            required
+          />
+        </td>
+        <td class="col-action">
+          <button type="button" class="btn-remove-row" title="Remove row" aria-label="Remove member row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6"/>
+              <path d="M14 11v6"/>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </button>
+        </td>
+      `;
+
+      if (defaults.post) {
+        tr.querySelector('.member-post').value = defaults.post;
+      }
+
+      // Allow only digits in Contact No.
+      const contactInput = tr.querySelector('.member-contact');
+      contactInput.addEventListener('input', () => {
+        contactInput.value = contactInput.value.replace(/\D/g, '').slice(0, 10);
+      });
+
+      // Clear validation highlight when user types/changes
+      tr.querySelectorAll('input, select').forEach((el) => {
+        el.addEventListener('input', () => el.classList.remove('is-invalid'));
+        el.addEventListener('change', () => el.classList.remove('is-invalid'));
+      });
+
+      tr.querySelector('.btn-remove-row').addEventListener('click', () => {
+        if (tbody.children.length > 1) {
+          tr.remove();
+          updateRowNumbers();
+        }
+      });
+
+      tbody.appendChild(tr);
+      updateRowNumbers();
+      return tr;
+    }
+
+    function updateRowNumbers() {
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      rows.forEach((row, index) => {
+        row.querySelector('.sr-badge').textContent = index + 1;
+        row.querySelector('.btn-remove-row').disabled = rows.length === 1;
+      });
+      const count = rows.length;
+      memberCountPill.textContent = count === 1 ? '1 Member' : `${count} Members`;
+    }
+
+    // Remove invalid highlight on top-level fields
+    ['valaya', 'mandaliName', 'address'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => el.classList.remove('is-invalid'));
+      el.addEventListener('change', () => el.classList.remove('is-invalid'));
+    });
+
+    addRowBtn.addEventListener('click', () => {
+      const row = addMemberRow();
+      row.querySelector('.member-name').focus();
+    });
+
+    function generateSubmissionId() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const datePart = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+      const randPart = Math.random().toString(36).substring(2, 6).toUpperCase();
+      return `BMO-${datePart}-${randPart}`;
+    }
+
+    function validateForm() {
+      let firstInvalid = null;
+      const markInvalid = (el) => {
+        el.classList.add('is-invalid');
+        if (!firstInvalid) firstInvalid = el;
+      };
+
+      document.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+
+      const valayaEl = document.getElementById('valaya');
+      const mandaliEl = document.getElementById('mandaliName');
+      const addressEl = document.getElementById('address');
+
+      if (!valayaEl.value.trim()) markInvalid(valayaEl);
+      if (!mandaliEl.value.trim()) markInvalid(mandaliEl);
+      if (!addressEl.value.trim()) markInvalid(addressEl);
+
+      const members = [];
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      let invalidPhone = false;
+
+      rows.forEach((row, index) => {
+        const nameEl = row.querySelector('.member-name');
+        const postEl = row.querySelector('.member-post');
+        const contactEl = row.querySelector('.member-contact');
+
+        const name = nameEl.value.trim();
+        const post = postEl.value.trim();
+        const contact = contactEl.value.trim();
+
+        if (!name) markInvalid(nameEl);
+        if (!post) markInvalid(postEl);
+        if (!/^\d{10}$/.test(contact)) {
+          markInvalid(contactEl);
+          invalidPhone = true;
+        }
+
+        members.push({ srNo: index + 1, name, post, contact });
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        showError(
+          invalidPhone
+            ? 'Please complete all required fields and enter a valid 10-digit contact number for each member.'
+            : 'Please fill in all required fields marked with * before submitting.'
+        );
+        return null;
+      }
+
+      return {
+        submissionId: generateSubmissionId(),
+        valaya: valayaEl.value.trim(),
+        mandaliName: mandaliEl.value.trim(),
+        address: addressEl.value.trim(),
+        members
+      };
+    }
+
+    function setSubmitting(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitBtn.classList.toggle('loading', isLoading);
+      submitBtnText.textContent = isLoading ? 'Submitting...' : 'Submit Form';
+    }
+
+    function showSuccess(payload) {
+      document.getElementById('summaryRef').textContent = payload.submissionId;
+      document.getElementById('summaryValaya').textContent = payload.valaya;
+      document.getElementById('summaryMandali').textContent = payload.mandaliName;
+      document.getElementById('summaryMembers').textContent =
+        payload.members.length === 1
+          ? '1 member'
+          : `${payload.members.length} members`;
+
+      formContainer.style.display = 'none';
+      successView.classList.add('show');
+      successView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const payload = validateForm();
+      if (!payload) return;
+
+      if (!isScriptConfigured()) {
+        showError(
+          'Google Sheets Web App URL is not set yet. Open index.html, replace GOOGLE_SCRIPT_URL with your deployed Google Apps Script URL, and try again.'
+        );
+        return;
+      }
+
+      setSubmitting(true);
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          // text/plain avoids CORS preflight OPTIONS requests on Apps Script
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.result !== 'success') {
+          throw new Error(result.message || 'Unable to save submission.');
+        }
+
+        showSuccess(payload);
+      } catch (err) {
+        console.error('Submission error:', err);
+        showError(
+          'Could not submit the form to Google Sheets. Please check your internet connection and verify that your Google Apps Script Web App is deployed with access set to "Anyone".'
+        );
+      } finally {
+        setSubmitting(false);
+      }
+    });
+
+    submitAnotherBtn.addEventListener('click', () => {
+      form.reset();
+      tbody.innerHTML = '';
+      addMemberRow();
+      clearError();
+      successView.classList.remove('show');
+      formContainer.style.display = 'block';
+      formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Initialize with one member row
+    addMemberRow();
+  </script>
+</body>
+</html>
